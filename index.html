@@ -7,9 +7,11 @@
 <meta name="description" content="While locks the apps you can't put down, and gives them back when you move.">
 <link rel="preload" href="fonts/Nunito-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png?v=2" type="image/png" sizes="16x16">
+<link rel="icon" href="favicon-96.png?v=2" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#F4F1FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
@@ -30,7 +32,21 @@
   /* §10.5: the hero is where the brand is most itself — Nunito past the app's
      40px cap, tracking to −4%. */
   .hero { font-size: 76px; line-height: 1; letter-spacing: -.04em; margin-bottom: 10px; }
-  .tagline { color: var(--text2); font-size: 19px; margin: 0 0 36px; }
+  .tagline { color: var(--text2); font-size: 19px; margin: 0 0 20px; }
+  /* App Store badge. Apple's artwork, unmodified (no recolour, shadow or
+     animation). Clear space is a quarter of the badge height on every side;
+     the badge stays below the wordmark so it never out-weighs the brand.
+     Minimum on-screen height is 40px; this sits at 64px, 56px on phones. */
+  .get { margin: 0 0 40px; }
+  .badge { display: inline-block; padding: 16px; line-height: 0; border-radius: 14px; }
+  .badge img { display: block; height: 64px; width: auto; }
+  .badge:focus-visible { outline: 2px solid var(--action); outline-offset: 0; }
+  .platforms { margin: 2px 0 0; font-size: 15px; color: var(--text2); }
+  @media (max-width: 420px) {
+    .hero { font-size: 64px; }
+    .badge { padding: 14px; }
+    .badge img { height: 56px; }
+  }
   nav a {
     display: inline-block;
     margin: 0 6px 10px;
@@ -52,6 +68,12 @@
        ever on the dot. -->
   <h1 class="wordmark hero">While<span class="dot">.</span></h1>
   <p class="tagline">The good stuff, only while you move.</p>
+  <div class="get">
+    <a class="badge" href="https://apps.apple.com/us/app/while/id6811505406">
+      <img src="app-store-badge.svg" width="192" height="64" alt="Download on the App Store">
+    </a>
+    <p class="platforms">For iPhone and Apple Watch.</p>
+  </div>
   <nav>
     <a href="privacy.html">Privacy</a>
     <a href="support.html">Support</a>
