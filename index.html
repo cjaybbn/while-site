@@ -7,13 +7,12 @@
 <meta name="description" content="While locks the apps you can't put down, and gives them back when you move.">
 <link rel="preload" href="fonts/Nunito-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Adaptive mark: ink on light, paper on dark (favicon.svg). Browsers that
-     ignore the SVG's media query (Safari) get the ink curve with a paper
-     outline, which reads on both. -->
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
-<link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48">
-<link rel="icon" href="favicon-96.png?v=3" type="image/png" sizes="96x96">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<!-- Adaptive mark: solid ink on light, solid paper on dark (favicon.svg).
+     Safari ignores the SVG's media query and the PNG/ICO are solid ink. -->
+<link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="favicon.ico?v=4" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon-96.png?v=4" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#F4F1FF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
@@ -21,8 +20,8 @@
 <meta property="og:site_name" content="While.">
 <meta property="og:title" content="While.">
 <meta property="og:description" content="While locks the apps you can't put down, and gives them back when you move.">
-<meta property="og:url" content="https://cjaybbn.github.io/while-site/">
-<meta property="og:image" content="https://cjaybbn.github.io/while-site/og.png">
+<meta property="og:url" content="https://movewithwhile.com/">
+<meta property="og:image" content="https://movewithwhile.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,8 +31,8 @@
   :root { --panel: #E9E4FB; --route: #D3CAF3; }
   @media (prefers-color-scheme: dark) { :root { --panel: #232329; --route: #33333C; } }
 
-  body { padding: 24px 20px 40px; }
-  main { max-width: 1180px; }
+  body { padding: clamp(12px, 2vw, 32px) clamp(12px, 2.5vw, 40px) 40px; }
+  main { max-width: 1600px; }
 
   /* ---- The hero card (§10.6: lift by contrast, never by shadow) ------- */
   .card-hero {
@@ -59,8 +58,7 @@
      app's 40px cap, tracking to −4%. Sentence case, never capitals (§3). */
   .headline {
     font-family: var(--display); font-weight: 700;
-    font-size: clamp(44px, 6.4vw, 84px); line-height: 1; letter-spacing: -.04em;
-    max-width: calc(100% - 360px);
+    font-size: clamp(44px, 6vw, 96px); line-height: 1; letter-spacing: -.04em;
     margin: 64px 0 36px;
   }
   .headline .soft { display: block; font-weight: 600; color: var(--text2); }
@@ -88,10 +86,18 @@
 
   /* The phone: the real session screen in a drawn frame, standing across
      the card and the band. */
+  .hero-body {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end;
+  }
+  .hero-body .headline { grid-column: 1; grid-row: 1; }
+  .hero-body .band { grid-column: 1 / -1; grid-row: 2; }
+  /* The phone sits in its own column and spans the headline and the band,
+     so the grid grows to fit it: it can never reach up over the top bar. */
   .phone {
-    position: absolute; right: 48px; bottom: 36px; z-index: 2;
-    width: 290px; aspect-ratio: 1320 / 2868; border-radius: 50px;
-    padding: 10px; background: #0E0D12;
+    grid-column: 2; grid-row: 1 / 3; align-self: end; position: relative; z-index: 2;
+    width: clamp(230px, 19vw, 300px); aspect-ratio: 1320 / 2868;
+    margin: 28px clamp(24px, 4vw, 72px) 36px clamp(24px, 3vw, 48px);
+    border-radius: 50px; padding: 10px; background: #0E0D12;
     box-shadow: 0 0 0 1.5px #3A3842 inset;
   }
   .phone img { display: block; width: 100%; height: 100%; border-radius: 40px; }
@@ -164,9 +170,11 @@
     .band { margin: 0 -10px; padding: 32px 18px 0; }
     .badge img { height: 56px; }
     /* On narrow screens the phone sits in the band, cropped at the bottom. */
+    .hero-body { grid-template-columns: 1fr; }
+    .hero-body .band { grid-column: 1; padding-bottom: 400px; }
     .phone {
-      position: relative; right: auto; bottom: auto;
-      margin: 40px auto 0; width: 250px; height: 360px; aspect-ratio: auto;
+      grid-column: 1; grid-row: 3; justify-self: center;
+      margin: -360px auto 0; width: 250px; height: 360px; aspect-ratio: auto;
       padding: 9px 9px 0; border-radius: 44px 44px 0 0; overflow: hidden;
     }
     .phone img { height: auto; border-radius: 35px 35px 0 0; }
@@ -205,6 +213,7 @@
       <a class="pill" href="https://apps.apple.com/us/app/while/id6811505406">Get the app</a>
     </header>
 
+    <div class="hero-body">
     <h1 class="headline">Earn your<br class="br"> screen time <span class="soft">by moving.</span></h1>
 
     <div class="band">
@@ -218,7 +227,8 @@
         </a>
         <p class="platforms">For iPhone and Apple Watch.</p>
       </div>
-      <div class="phone">
+    </div>
+    <div class="phone">
       <picture>
         <source srcset="img/progress-week.webp" type="image/webp">
         <img src="img/progress-week.jpg" width="600" height="1304" alt="While's progress screen: four of four days done this week shown as a ring of rose dots, a two-day streak, an hour earned, and a history of runs and lifts.">
@@ -298,7 +308,7 @@
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="support.html">Support</a>
-      <a href="mailto:blackburncamden@gmail.com">Contact</a>
+      <a href="mailto:contact@movewithwhile.com">Contact</a>
     </nav>
   </footer>
 </main>
