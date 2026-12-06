@@ -18,41 +18,22 @@
 <meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="While.">
-<meta property="og:title" content="While.">
+<meta property="og:title" content="While. Earn your screen time by moving.">
 <meta property="og:description" content="While locks the apps you can't put down, and gives them back when you move.">
 <meta property="og:url" content="https://movewithwhile.com/">
-<meta property="og:image" content="https://movewithwhile.com/og.png">
+<meta property="og:image" content="https://movewithwhile.com/og-v2.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="While. Earn your screen time by moving. The While progress screen on an iPhone.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://movewithwhile.com/og-v2.png">
+<meta name="twitter:image:alt" content="While. Earn your screen time by moving. The While progress screen on an iPhone.">
 <link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="site.css">
 <style>
   /* Page-specific only. Tokens, faces and the wordmark come from brand.css. */
-  :root { --panel: #E9E4FB; --route: #D3CAF3; }
-  @media (prefers-color-scheme: dark) { :root { --panel: #232329; --route: #33333C; } }
 
-  body { padding: clamp(12px, 2vw, 32px) clamp(12px, 2.5vw, 40px) 40px; }
-  main { max-width: 1600px; }
-
-  /* ---- The hero card (§10.6: lift by contrast, never by shadow) ------- */
-  .card-hero {
-    position: relative;
-    background: var(--surface);
-    border-radius: 28px;
-    padding: 28px 40px 16px;
-  }
-
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .top .wordmark { font-size: 28px; text-decoration: none; }
-  .top nav { display: flex; gap: 28px; }
-  .top nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: 15px; }
-  .top nav a:hover { text-decoration: underline; }
-  .pill {
-    display: inline-block; padding: 10px 20px; border-radius: 999px;
-    border: 1.5px solid var(--text); color: var(--text);
-    font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap;
-  }
-  .pill:hover { background: var(--text); color: var(--surface); }
 
   /* §10.5: the hero is where the brand is most itself — Nunito 700 past the
      app's 40px cap, tracking to −4%. Sentence case, never capitals (§3). */
@@ -61,7 +42,7 @@
     font-size: clamp(44px, 6vw, 96px); line-height: 1; letter-spacing: -.04em;
     margin: 64px 0 36px;
   }
-  .headline .soft { display: block; font-weight: 600; color: var(--text2); }
+  .headline .soft { display: block; font-weight: 600; color: var(--emph); }
 
   /* The band the copy and the badge sit in, with a route drawn through it. */
   .band {
@@ -81,7 +62,7 @@
      the badge height; the headline stays dominant. Minimum height 40px. */
   .badge { display: inline-block; line-height: 0; border-radius: 14px; margin: -16px; padding: 16px; }
   .badge img { display: block; height: 64px; width: auto; }
-  .badge:focus-visible, .pill:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  .badge:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
   .platforms { margin: 14px 0 0; font-size: 15px; color: var(--text2); }
 
   /* The phone: the real session screen in a drawn frame, standing across
@@ -106,7 +87,7 @@
   /* ---- Lower sections ---------------------------------------------- */
   .block { margin-top: 16px; background: var(--surface); border-radius: 28px; padding: 56px 64px; overflow: hidden; position: relative; }
   .big { font-size: clamp(34px, 4.6vw, 60px); line-height: 1; letter-spacing: -.04em; margin: 0 0 18px; }
-  .big .soft, .soft-lg { display: block; font-weight: 600; color: var(--text2); }
+  .big .soft, .soft-lg { display: block; font-weight: 600; color: var(--emph); }
   .soft-lg { font-family: var(--display); font-size: 26px; letter-spacing: -.02em; line-height: 1.15; margin-bottom: 8px; }
   .block p { font-size: 18px; }
   .aside { max-width: 300px; font-size: 16px !important; }
@@ -148,6 +129,26 @@
   .pair { display: flex; justify-content: center; }
   .pair .back { margin-left: -36px; margin-top: 56px; }
 
+
+  /* Watch: a dark ink panel in both schemes, so the Watch's own dark UI sits
+     in its natural setting. Subtext here is near-white. */
+  .watch { background: #1C1633; color: #F4F1FF; }
+  .watch h2 { color: #F4F1FF; }
+  .watch p, .watch li { color: #DAD6EA; }
+  .watch .eyebrow { color: var(--emph); font-weight: 600; font-size: 15px; margin: 0 0 10px; }
+  .watch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .watches { display: flex; justify-content: center; align-items: flex-start; }
+  .watch-case {
+    margin: 0; width: 230px; flex: none; padding: 18px 16px; border-radius: 30% / 26%;
+    background: #0B0A0F; box-shadow: 0 0 0 2px #2E2B38 inset; position: relative;
+  }
+  .watch-case::after { content: ""; position: absolute; right: -9px; top: 26%; width: 9px; height: 46px; border-radius: 0 6px 6px 0; background: #2E2B38; }
+  .watch-case img { display: block; width: 100%; height: auto; border-radius: 22% / 18%; }
+  .watch-case.back { width: 190px; margin: 70px 0 0 28px; opacity: .92; }
+  .ticks { list-style: none; padding: 0; margin: 20px 0 0; }
+  .ticks li { position: relative; padding-left: 22px; margin-bottom: 10px; font-size: 16px; }
+  .ticks li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; border-radius: 50%; background: var(--emph); }
+
   /* Why: three cards in three tints of the field. Rose stays on the dot. */
   .why-head { display: flex; justify-content: space-between; gap: 40px; align-items: flex-end; margin-bottom: 36px; }
   .why-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -158,13 +159,8 @@
   .why-card.c2 { background: var(--field); }
   .why-card.c3 { background: var(--surface); box-shadow: 0 0 0 1.5px var(--line) inset; }
 
-  .foot { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; align-items: center; margin-top: 32px; }
-  .foot nav { display: flex; gap: 20px; }
 
   @media (max-width: 900px) {
-    .card-hero { padding: 20px 22px 12px; }
-    .top nav { display: none; }
-    .top .wordmark { font-size: 24px; }
     .route-clip { display: none; }
     .headline { max-width: none; margin: 40px 0 28px; font-size: clamp(42px, 11vw, 72px); }
     .band { margin: 0 -10px; padding: 32px 18px 0; }
@@ -195,6 +191,10 @@
     .pair .phone-sm { width: 160px; }
     .pair .back { margin-left: -24px; margin-top: 40px; }
     .why-cards { grid-template-columns: 1fr; }
+    .watch-grid { grid-template-columns: 1fr; gap: 28px; }
+    .watch-grid .watches { order: 2; }
+    .watch-case { width: 170px; }
+    .watch-case.back { width: 140px; margin: 50px 0 0 18px; }
     .why-card { min-height: 0; }
     .why-card h3 { margin-top: 28px; }
   }
@@ -286,6 +286,24 @@
       <div class="pair">
         <div class="phone-sm"><picture><source srcset="img/progress-calendar.webp" type="image/webp"><img src="img/progress-calendar.jpg" width="600" height="1304" alt="A calendar of the month with the days you lifted, and a row of weeks this year." loading="lazy" decoding="async"></picture></div>
         <div class="phone-sm back"><picture><source srcset="img/muscle-map.webp" type="image/webp"><img src="img/muscle-map.jpg" width="600" height="1304" alt="A muscle map for one workout, with the sets of each exercise." loading="lazy" decoding="async"></picture></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block watch" aria-labelledby="watch-h">
+    <div class="watch-grid">
+      <div class="watches" aria-hidden="false">
+        <figure class="watch-case"><img src="img/watch-session.webp" width="416" height="496" alt="While on Apple Watch during a session: moving, 142 bpm, 22:16, and an End session button." loading="lazy" decoding="async"></figure>
+        <figure class="watch-case back"><img src="img/watch-waiting.webp" width="416" height="496" alt="While on Apple Watch between sessions: waiting, with a prompt to start a session on your phone." loading="lazy" decoding="async"></figure>
+      </div>
+      <div>
+        <p class="eyebrow">Apple Watch</p>
+        <h2 id="watch-h" class="big">Your heart rate <span class="soft">opens the vault.</span></h2>
+        <p>Start a session on your phone and While reads your heart rate from your wrist. It sees a lift, where steps and distance can't.</p>
+        <ul class="ticks">
+          <li>Best for lifting, cycling indoors, anything without steps.</li>
+          <li>Heart rate is the only feature that needs a Watch. Every other signal works without one.</li>
+        </ul>
       </div>
     </div>
   </section>

@@ -1,0 +1,82 @@
+/*
+ * While — shared site layout. brand.css holds tokens, faces and type; this
+ * file holds what every page shares: the width, the hero card, the top bar,
+ * the pill, the footer, and the document layout used by privacy, support and
+ * terms. Page-specific styles stay in each page.
+ */
+
+:root {
+  --panel: #E9E4FB;
+  --route: #D3CAF3;
+  /* Emphasis is rose (cam, 2026-12-06): the second line of a headline, the
+     lead-in of an aside. Large text only, where rose clears 3:1 on every
+     surface here. */
+  --emph: #E33B62;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --panel: #232329;
+    --route: #33333C;
+    /* Subtext goes near-white on the dark field. Light mode keeps the darker
+       text2 from brand.css: near-white on paper would be unreadable. */
+    --text2: #D6D3E4;
+  }
+}
+
+body { padding: clamp(12px, 2vw, 32px) clamp(12px, 2.5vw, 40px) 40px; }
+main { max-width: 1600px; }
+
+/* ---- The hero card (§10.6: lift by contrast, never by shadow) --------- */
+.card-hero {
+  position: relative;
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 28px 40px 16px;
+}
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.top .wordmark { font-size: 28px; text-decoration: none; }
+.top nav { display: flex; gap: 28px; }
+.top nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: 15px; }
+.top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.pill {
+  display: inline-block; padding: 10px 20px; border-radius: 999px;
+  border: 1.5px solid var(--text); color: var(--text);
+  font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap;
+}
+.pill:hover { background: var(--text); color: var(--surface); }
+.pill:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+/* ---- Footer ------------------------------------------------------------ */
+footer.foot {
+  display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; align-items: center;
+  margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--text2);
+}
+.foot nav { display: flex; gap: 20px; }
+
+/* ---- Document pages (privacy, support, terms) ------------------------- */
+.page-hero { padding-bottom: 44px; }
+.page-title {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -.04em;
+  margin: 56px 0 18px;
+}
+.page-title .soft { display: block; font-weight: 600; color: var(--emph); }
+.page-hero .meta { margin: 0; }
+
+.doc {
+  margin-top: 16px; background: var(--surface); border-radius: 28px;
+  padding: clamp(28px, 5vw, 64px) clamp(22px, 6vw, 96px);
+}
+.doc-inner { max-width: 760px; margin: 0 auto; }
+.doc .lede { color: var(--text); }
+.doc .card { background: var(--panel); }
+.doc h2 { font-size: clamp(24px, 2.4vw, 32px); }
+
+@media (max-width: 900px) {
+  .card-hero { padding: 20px 22px 12px; }
+  .page-hero { padding-bottom: 32px; }
+  .top nav { display: none; }
+  .top .wordmark { font-size: 24px; }
+  .page-title { margin-top: 36px; font-size: clamp(42px, 11vw, 72px); }
+}
