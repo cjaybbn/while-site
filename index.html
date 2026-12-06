@@ -28,59 +28,161 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="brand.css">
 <style>
-  /* Page-specific only. Everything else is brand.css. */
-  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 48px 20px; }
-  main { text-align: center; max-width: 460px; }
-  /* §10.5: the hero is where the brand is most itself — Nunito past the app's
-     40px cap, tracking to −4%. */
-  .hero { font-size: 76px; line-height: 1; letter-spacing: -.04em; margin-bottom: 10px; }
-  .tagline { color: var(--text2); font-size: 19px; margin: 0 0 20px; }
-  /* App Store badge. Apple's artwork, unmodified (no recolour, shadow or
-     animation). Clear space is a quarter of the badge height on every side;
-     the badge stays below the wordmark so it never out-weighs the brand.
-     Minimum on-screen height is 40px; this sits at 64px, 56px on phones. */
-  .get { margin: 0 0 40px; }
-  .badge { display: inline-block; padding: 16px; line-height: 0; border-radius: 14px; }
-  .badge img { display: block; height: 64px; width: auto; }
-  .badge:focus-visible { outline: 2px solid var(--action); outline-offset: 0; }
-  .platforms { margin: 2px 0 0; font-size: 15px; color: var(--text2); }
-  @media (max-width: 420px) {
-    .hero { font-size: 64px; }
-    .badge { padding: 14px; }
-    .badge img { height: 56px; }
-  }
-  nav a {
-    display: inline-block;
-    margin: 0 6px 10px;
-    padding: 12px 22px;
-    border-radius: 999px;           /* §10.6: actions are full capsules */
+  /* Page-specific only. Tokens, faces and the wordmark come from brand.css. */
+  :root { --panel: #E9E4FB; --route: #D3CAF3; }
+  @media (prefers-color-scheme: dark) { :root { --panel: #232329; --route: #33333C; } }
+
+  body { padding: 24px 20px 40px; }
+  main { max-width: 1180px; }
+
+  /* ---- The hero card (§10.6: lift by contrast, never by shadow) ------- */
+  .card-hero {
+    position: relative;
     background: var(--surface);
-    font-family: var(--reading);
-    font-weight: 600;
-    font-size: 16px;
-    text-decoration: none;
+    border-radius: 28px;
+    padding: 28px 40px 16px;
   }
-  nav a:hover { text-decoration: underline; }
-  .contact { margin-top: 40px; font-size: 15px; color: var(--text2); }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .top .wordmark { font-size: 28px; text-decoration: none; }
+  .top nav { display: flex; gap: 28px; }
+  .top nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: 15px; }
+  .top nav a:hover { text-decoration: underline; }
+  .pill {
+    display: inline-block; padding: 10px 20px; border-radius: 999px;
+    border: 1.5px solid var(--text); color: var(--text);
+    font-weight: 600; font-size: 15px; text-decoration: none; white-space: nowrap;
+  }
+  .pill:hover { background: var(--text); color: var(--surface); }
+
+  /* §10.5: the hero is where the brand is most itself — Nunito 700 past the
+     app's 40px cap, tracking to −4%. Sentence case, never capitals (§3). */
+  .headline {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(44px, 6.4vw, 84px); line-height: 1; letter-spacing: -.04em;
+    max-width: calc(100% - 360px);
+    margin: 64px 0 36px;
+  }
+  .headline .soft { display: block; font-weight: 600; color: var(--text2); }
+
+  /* The band the copy and the badge sit in, with a route drawn through it. */
+  .band {
+    position: relative;
+    margin: 0 -24px;
+    padding: 44px 24px 52px;
+    background: var(--panel);
+    border-radius: 24px;
+  }
+  .route-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+  .route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .route path { fill: none; stroke: var(--route); stroke-width: 14; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .copy { position: relative; max-width: 430px; }
+  .copy .lede { color: var(--text); font-size: 19px; line-height: 1.5; margin: 0 0 30px; }
+
+  /* App Store badge: Apple's artwork, unmodified. Clear space is a quarter of
+     the badge height; the headline stays dominant. Minimum height 40px. */
+  .badge { display: inline-block; line-height: 0; border-radius: 14px; margin: -16px; padding: 16px; }
+  .badge img { display: block; height: 64px; width: auto; }
+  .badge:focus-visible, .pill:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  .platforms { margin: 14px 0 0; font-size: 15px; color: var(--text2); }
+
+  /* The phone: the real session screen in a drawn frame, standing across
+     the card and the band. */
+  .phone {
+    position: absolute; right: 48px; bottom: 36px; z-index: 2;
+    width: 290px; aspect-ratio: 1320 / 2868; border-radius: 50px;
+    padding: 10px; background: #0E0D12;
+    box-shadow: 0 0 0 1.5px #3A3842 inset;
+  }
+  .phone img { display: block; width: 100%; height: 100%; border-radius: 40px; }
+
+  /* ---- Three plain facts under the hero ------------------------------ */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 16px 0 0; }
+  .facts .card { margin: 0; padding: 24px 26px; }
+  .facts h2 { font-size: 22px; margin: 0 0 8px; }
+  .facts p { margin: 0; font-size: 16px; }
+
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; align-items: center; margin-top: 32px; }
+  .foot nav { display: flex; gap: 20px; }
+
+  @media (max-width: 900px) {
+    .card-hero { padding: 20px 22px 12px; }
+    .top nav { display: none; }
+    .top .wordmark { font-size: 24px; }
+    .route-clip { display: none; }
+    .headline { max-width: none; margin: 40px 0 28px; font-size: clamp(42px, 11vw, 72px); }
+    .band { margin: 0 -10px; padding: 32px 18px 0; }
+    .badge img { height: 56px; }
+    /* On narrow screens the phone sits in the band, cropped at the bottom. */
+    .phone {
+      position: relative; right: auto; bottom: auto;
+      margin: 40px auto 0; width: 250px; height: 360px; aspect-ratio: auto;
+      padding: 9px 9px 0; border-radius: 44px 44px 0 0; overflow: hidden;
+    }
+    .phone img { height: auto; border-radius: 35px 35px 0 0; }
+    .facts { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <!-- §9: the mark never appears without the wordmark, and the rose is only
-       ever on the dot. -->
-  <h1 class="wordmark hero">While<span class="dot">.</span></h1>
-  <p class="tagline">The good stuff, only while you move.</p>
-  <div class="get">
-    <a class="badge" href="https://apps.apple.com/us/app/while/id6811505406">
-      <img src="app-store-badge.svg" width="192" height="64" alt="Download on the App Store">
-    </a>
-    <p class="platforms">For iPhone and Apple Watch.</p>
-  </div>
-  <nav>
-    <a href="privacy.html">Privacy</a>
-    <a href="support.html">Support</a>
-  </nav>
-  <p class="contact"><a href="mailto:blackburncamden@gmail.com">blackburncamden@gmail.com</a></p>
+  <section class="card-hero">
+    <header class="top">
+      <a class="wordmark" href="./" aria-label="While. home">While<span class="dot">.</span></a>
+      <nav aria-label="Site">
+        <a href="#how">How it works</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <a class="pill" href="https://apps.apple.com/us/app/while/id6811505406">Get the app</a>
+    </header>
+
+    <h1 class="headline">Earn your<br class="br"> screen time <span class="soft">by moving.</span></h1>
+
+    <div class="band">
+      <div class="route-clip" aria-hidden="true"><svg class="route" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20,385 C200,380 420,392 540,330 C640,278 600,100 720,110 C840,120 810,290 705,282 C600,274 690,120 870,135 C1010,147 1060,280 1220,200"/>
+      </svg></div>
+      <div class="copy">
+        <p class="lede">While locks the apps you can't put down, and gives them back when you move. Walk, run, ride or lift.</p>
+        <a class="badge" href="https://apps.apple.com/us/app/while/id6811505406">
+          <img src="app-store-badge.svg" width="192" height="64" alt="Download on the App Store">
+        </a>
+        <p class="platforms">For iPhone and Apple Watch.</p>
+      </div>
+      <div class="phone">
+      <picture>
+        <source srcset="img/session-live.webp" type="image/webp">
+        <img src="img/session-live.jpg" width="660" height="1434" alt="A While session: 8:45 elapsed, 0.96 miles, and a note that your apps are unlocked while you keep moving.">
+      </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" id="how" aria-label="How it works">
+    <div class="card">
+      <h2>Lock what you can't put down</h2>
+      <p>Pick the apps. While holds them in the vault with Apple's Screen Time.</p>
+    </div>
+    <div class="card">
+      <h2>Move to get it back</h2>
+      <p>They open while you're moving, or spend the minutes you banked earlier.</p>
+    </div>
+    <div class="card">
+      <h2>Nothing leaves your phone</h2>
+      <p>No account, no servers, no tracking. No calories, weight or rankings either.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span><span class="wordmark">While<span class="dot">.</span></span> The good stuff, only while you move.</span>
+    <nav>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:blackburncamden@gmail.com">Contact</a>
+    </nav>
+  </footer>
 </main>
 </body>
 </html>
