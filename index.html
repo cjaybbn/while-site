@@ -31,8 +31,8 @@
   :root { --panel: #E9E4FB; --route: #D3CAF3; }
   @media (prefers-color-scheme: dark) { :root { --panel: #232329; --route: #33333C; } }
 
-  body { padding: 24px 20px 40px; }
-  main { max-width: 1180px; }
+  body { padding: clamp(12px, 2vw, 32px) clamp(12px, 2.5vw, 40px) 40px; }
+  main { max-width: 1600px; }
 
   /* ---- The hero card (§10.6: lift by contrast, never by shadow) ------- */
   .card-hero {
@@ -58,8 +58,7 @@
      app's 40px cap, tracking to −4%. Sentence case, never capitals (§3). */
   .headline {
     font-family: var(--display); font-weight: 700;
-    font-size: clamp(44px, 6.4vw, 84px); line-height: 1; letter-spacing: -.04em;
-    max-width: calc(100% - 360px);
+    font-size: clamp(44px, 6vw, 96px); line-height: 1; letter-spacing: -.04em;
     margin: 64px 0 36px;
   }
   .headline .soft { display: block; font-weight: 600; color: var(--text2); }
@@ -87,10 +86,18 @@
 
   /* The phone: the real session screen in a drawn frame, standing across
      the card and the band. */
+  .hero-body {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end;
+  }
+  .hero-body .headline { grid-column: 1; grid-row: 1; }
+  .hero-body .band { grid-column: 1 / -1; grid-row: 2; }
+  /* The phone sits in its own column and spans the headline and the band,
+     so the grid grows to fit it: it can never reach up over the top bar. */
   .phone {
-    position: absolute; right: 48px; bottom: 36px; z-index: 2;
-    width: 290px; aspect-ratio: 1320 / 2868; border-radius: 50px;
-    padding: 10px; background: #0E0D12;
+    grid-column: 2; grid-row: 1 / 3; align-self: end; position: relative; z-index: 2;
+    width: clamp(230px, 19vw, 300px); aspect-ratio: 1320 / 2868;
+    margin: 28px clamp(24px, 4vw, 72px) 36px clamp(24px, 3vw, 48px);
+    border-radius: 50px; padding: 10px; background: #0E0D12;
     box-shadow: 0 0 0 1.5px #3A3842 inset;
   }
   .phone img { display: block; width: 100%; height: 100%; border-radius: 40px; }
@@ -163,9 +170,11 @@
     .band { margin: 0 -10px; padding: 32px 18px 0; }
     .badge img { height: 56px; }
     /* On narrow screens the phone sits in the band, cropped at the bottom. */
+    .hero-body { grid-template-columns: 1fr; }
+    .hero-body .band { grid-column: 1; padding-bottom: 400px; }
     .phone {
-      position: relative; right: auto; bottom: auto;
-      margin: 40px auto 0; width: 250px; height: 360px; aspect-ratio: auto;
+      grid-column: 1; grid-row: 3; justify-self: center;
+      margin: -360px auto 0; width: 250px; height: 360px; aspect-ratio: auto;
       padding: 9px 9px 0; border-radius: 44px 44px 0 0; overflow: hidden;
     }
     .phone img { height: auto; border-radius: 35px 35px 0 0; }
@@ -204,6 +213,7 @@
       <a class="pill" href="https://apps.apple.com/us/app/while/id6811505406">Get the app</a>
     </header>
 
+    <div class="hero-body">
     <h1 class="headline">Earn your<br class="br"> screen time <span class="soft">by moving.</span></h1>
 
     <div class="band">
@@ -217,7 +227,8 @@
         </a>
         <p class="platforms">For iPhone and Apple Watch.</p>
       </div>
-      <div class="phone">
+    </div>
+    <div class="phone">
       <picture>
         <source srcset="img/progress-week.webp" type="image/webp">
         <img src="img/progress-week.jpg" width="600" height="1304" alt="While's progress screen: four of four days done this week shown as a ring of rose dots, a two-day streak, an hour earned, and a history of runs and lifts.">
