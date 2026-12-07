@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get the While app</title>
+<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6811505406">
+<!-- movewithwhile.com/app?c=<channel> -> the App Store listing, tagged with an
+     App Store Connect campaign so App Analytics > Sources shows installs per
+     channel. Static redirect: no cookies, no third party, nothing logged here.
+
+     PROVIDER_TOKEN comes from App Store Connect > Apps > the While app >
+     App Analytics > Acquisition > Campaigns > "Generate Campaign Link" (the
+     pt= value). Until it is set, the redirect still works, just untagged.
+
+     Channels in use: ig, tt, x, yt, li, qr, card, site. Anything else is sent
+     as-is if it is short and plain, otherwise as "other". -->
+<script>
+(function () {
+  var PROVIDER_TOKEN = "";
+  var url = "https://apps.apple.com/us/app/while/id6811505406";
+  var c = (new URLSearchParams(location.search).get("c") || "direct").toLowerCase();
+  if (!/^[a-z0-9_-]{1,40}$/.test(c)) c = "other";
+  if (PROVIDER_TOKEN) url += "?pt=" + PROVIDER_TOKEN + "&ct=" + c + "&mt=8";
+  location.replace(url);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://apps.apple.com/us/app/while/id6811505406"></noscript>
+<style>body{font:16px/1.5 -apple-system,system-ui,sans-serif;margin:40px;color:#15151A}a{color:#3D2BB8}</style>
+</head>
+<body>
+<p>Opening the While app on the App Store… <a href="https://apps.apple.com/us/app/while/id6811505406">Tap here if nothing happens.</a></p>
+</body>
+</html>
