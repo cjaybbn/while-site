@@ -9,26 +9,26 @@
 <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <!-- The ink mark on a white circle: one version that reads on light and
      dark tabs in every browser, so nothing needs to adapt. -->
-<link rel="icon" href="favicon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=6" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48">
 <link rel="icon" href="favicon-96.png?v=5" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#F4F1FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F5F5F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="While.">
 <meta property="og:title" content="The While app: earn your screen time by moving">
 <meta property="og:description" content="The While app locks the apps you can't put down, and gives them back when you move.">
 <meta property="og:url" content="https://movewithwhile.com/">
-<meta property="og:image" content="https://movewithwhile.com/og-v2.png">
+<meta property="og:image" content="https://movewithwhile.com/og-v4.png">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="The While app: earn your screen time by moving. Its progress screen on an iPhone.">
+<meta property="og:image:alt" content="The While app: earn your screen time by moving. Its home screen on an iPhone.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://movewithwhile.com/og-v2.png">
-<meta name="twitter:image:alt" content="The While app: earn your screen time by moving. Its progress screen on an iPhone.">
+<meta name="twitter:image" content="https://movewithwhile.com/og-v4.png">
+<meta name="twitter:image:alt" content="The While app: earn your screen time by moving. Its home screen on an iPhone.">
 <link rel="stylesheet" href="brand.css">
 <link rel="stylesheet" href="site.css">
 <style>
@@ -78,8 +78,8 @@
     grid-column: 2; grid-row: 1 / 3; align-self: end; position: relative; z-index: 2;
     width: clamp(230px, 19vw, 300px);
     margin: 28px clamp(24px, 4vw, 72px) 36px clamp(24px, 3vw, 48px);
-    border-radius: 50px; padding: 10px; background: #0E0D12;
-    box-shadow: 0 0 0 1.5px #3A3842 inset;
+    border-radius: 50px; padding: 10px; background: #0E0E10;
+    box-shadow: 0 0 0 1.5px #3A3A40 inset;
   }
   .phone img { display: block; width: 100%; height: auto; border-radius: 40px; }
 
@@ -92,7 +92,7 @@
   .block p { font-size: 18px; }
   .aside { max-width: 300px; font-size: 16px !important; }
 
-  .phone-sm { width: 220px; border-radius: 38px; padding: 7px; background: #0E0D12; box-shadow: 0 0 0 1.5px #3A3842 inset; flex: none; }
+  .phone-sm { width: 220px; border-radius: 38px; padding: 7px; background: #0E0E10; box-shadow: 0 0 0 1.5px #3A3A40 inset; flex: none; }
   .phone-sm img { display: block; width: 100%; height: auto; border-radius: 31px; }
 
   /* Five signals, in place of a numbers row: what it does, not how many. */
@@ -132,17 +132,17 @@
 
   /* Watch: a dark ink panel in both schemes, so the Watch's own dark UI sits
      in its natural setting. Subtext here is near-white. */
-  .watch { background: #1C1633; color: #F4F1FF; }
-  .watch h2 { color: #F4F1FF; }
-  .watch p, .watch li { color: #DAD6EA; }
+  .watch { background: #15151A; color: #F4F4F5; --emph: #A28BFF; }
+  .watch h2 { color: #F4F4F5; }
+  .watch p, .watch li { color: #DADADF; }
   .watch .eyebrow { color: var(--emph); font-weight: 600; font-size: 15px; margin: 0 0 10px; }
   .watch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
   .watches { display: flex; justify-content: center; align-items: flex-start; }
   .watch-case {
     margin: 0; width: 230px; flex: none; padding: 18px 16px; border-radius: 30% / 26%;
-    background: #0B0A0F; box-shadow: 0 0 0 2px #2E2B38 inset; position: relative;
+    background: #0B0B0D; box-shadow: 0 0 0 2px #2E2E34 inset; position: relative;
   }
-  .watch-case::after { content: ""; position: absolute; right: -9px; top: 26%; width: 9px; height: 46px; border-radius: 0 6px 6px 0; background: #2E2B38; }
+  .watch-case::after { content: ""; position: absolute; right: -9px; top: 26%; width: 9px; height: 46px; border-radius: 0 6px 6px 0; background: #2E2E34; }
   .watch-case img { display: block; width: 100%; height: auto; border-radius: 22% / 18%; }
   .watch-case.back { width: 190px; margin: 70px 0 0 28px; opacity: .92; }
   .ticks { list-style: none; padding: 0; margin: 20px 0 0; }
@@ -230,8 +230,8 @@
     </div>
     <div class="phone">
       <picture>
-        <source srcset="img/progress-week.webp" type="image/webp">
-        <img src="img/progress-week.jpg" width="600" height="1304" alt="The While app's progress screen: four of four days done this week shown as a ring of rose dots, a two-day streak, an hour earned, and a history of runs and lifts.">
+        <source srcset="img/home.webp" type="image/webp">
+        <img src="img/home.jpg" width="600" height="1304" alt="The While app's home screen: your apps are waiting, 3 hours 2 minutes banked, and a Start session button.">
       </picture>
       </div>
     </div>
@@ -257,7 +257,7 @@
       <div class="fan">
         <div class="phone-sm f1"><picture><source srcset="img/session-setup.webp" type="image/webp"><img src="img/session-setup.jpg" width="600" height="1304" alt="Session setup: walk, run, bike, lift or something else, and a choice of how the While app should know." loading="lazy" decoding="async"></picture></div>
         <div class="phone-sm f2"><picture><source srcset="img/session-live.webp" type="image/webp"><img src="img/session-live.jpg" width="600" height="1304" alt="A live session: 8:45 elapsed, 0.96 miles on a map, and a note that your apps are unlocked." loading="lazy" decoding="async"></picture></div>
-        <div class="phone-sm f3"><picture><source srcset="img/home.webp" type="image/webp"><img src="img/home.jpg" width="600" height="1304" alt="The While app's home screen: your apps are waiting, 3 hours 2 minutes banked, and a Start session button." loading="lazy" decoding="async"></picture></div>
+        <div class="phone-sm f3"><picture><source srcset="img/progress-week.webp" type="image/webp"><img src="img/progress-week.jpg" width="600" height="1304" alt="The While app's progress screen: four of four days done this week, a two-day streak, an hour earned, and a history of runs and lifts." loading="lazy" decoding="async"></picture></div>
       </div>
     </div>
   </section>
