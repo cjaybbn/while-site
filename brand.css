@@ -81,9 +81,9 @@
     --surface:  #1A1A1F;
     --text:     #F4F4F5;
     --text2:    #9A9AA5;
-    /* §10.1: action inverts on the dark field — true indigo lands at 2.1:1 on
-       near-black. `earned` does not invert; rose means the same everywhere. */
-    --action:   #9173FF;
+    /* §10.1: action inverts to near-white on the dark field, matching the app
+       (cam, 2026-12-07; was violet #9173FF). `earned` red does not invert. */
+    --action:   #F4F4F5;
     --line:     #2A2A31;
     --on-action:#101013;
   }
