@@ -8,10 +8,10 @@
 :root {
   --panel: #E9E4FB;
   --route: #D3CAF3;
-  /* Emphasis is rose (cam, 2026-12-06): the second line of a headline, the
-     lead-in of an aside. Large text only, where rose clears 3:1 on every
-     surface here. */
-  --emph: #E33B62;
+  /* Emphasis is indigo (cam, 2026-12-07; was rose): the second line of a
+     headline, the lead-in of an aside. Follows --action, which brand.css
+     lightens to #9173FF on the dark field. Rose stays on the dot only. */
+  --emph: var(--action);
 }
 @media (prefers-color-scheme: dark) {
   :root {
