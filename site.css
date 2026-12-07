@@ -6,8 +6,9 @@
  */
 
 :root {
-  --panel: #E9E4FB;
-  --route: #D3CAF3;
+  /* Neutral grey, no violet tint (cam, 2026-12-07: lilac read feminine). */
+  --panel: #EBEBEE;
+  --route: #D4D4DA;
   /* Emphasis is indigo (cam, 2026-12-07; was rose): the second line of a
      headline, the lead-in of an aside. Follows --action, which brand.css
      lightens to #9173FF on the dark field. Rose stays on the dot only. */
@@ -19,7 +20,7 @@
     --route: #33333C;
     /* Subtext goes near-white on the dark field. Light mode keeps the darker
        text2 from brand.css: near-white on paper would be unreadable. */
-    --text2: #D6D3E4;
+    --text2: #D6D6DB;
   }
 }
 

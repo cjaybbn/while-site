@@ -60,13 +60,13 @@
 /* ---- Tokens (§10.1) -------------------------------------------------- */
 
 :root {
-  --field:    #F4F1FF;
+  --field:    #F5F5F6;
   --surface:  #FFFFFF;
-  --text:     #1C1633;
-  --text2:    #575070;
+  --text:     #15151A;
+  --text2:    #5A5A63;
   --action:   #4027B4;
-  --earned:   #E33B62;
-  --line:     #E2DCF4;
+  --earned:   #F04438;  /* red, was rose #E33B62 (cam, 2026-12-07) */
+  --line:     #E4E4E7;
   --on-action:#FFFFFF;
 
   /* §10.5: Nunito for display, Inter for everything you read. The fallbacks
@@ -79,7 +79,7 @@
   :root {
     --field:    #101013;
     --surface:  #1A1A1F;
-    --text:     #F4F1FF;
+    --text:     #F4F4F5;
     --text2:    #9A9AA5;
     /* §10.1: action inverts on the dark field — true indigo lands at 2.1:1 on
        near-black. `earned` does not invert; rose means the same everywhere. */
