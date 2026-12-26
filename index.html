@@ -183,6 +183,8 @@
   .duo-stage.playing canvas { opacity: 1; }
   .duo-stage.playing .duo-still { visibility: hidden; }
   .duo-src { display: none; }
+  .shots-note { margin: 10px 0 0; font-size: 13px; color: var(--text2); }
+  .duo .shots-note { margin-top: 16px; }
   .duo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
   .duo-shot { margin: 0; }
   .duo-shot picture { display: block; padding: 7px; border-radius: 26px; background: #0E0E10; box-shadow: 0 0 0 1.5px #3A3A40 inset; }
@@ -262,6 +264,8 @@
           <img src="app-store-badge.svg" width="192" height="64" alt="Download on the App Store">
         </a>
         <p class="platforms">For iPhone, iPhone Duo and Apple Watch. Free for one app; Plus for more.</p>
+        <!-- 1.1 note: delete .shots-note lines and CSS once 1.1 is on the App Store. -->
+        <p class="shots-note">Screens show version 1.1, coming soon to the App Store.</p>
       </div>
     </div>
     <div class="phone">
@@ -393,6 +397,7 @@
       <figure class="duo-shot"><picture><source srcset="img/duo/lift.webp" type="image/webp"><img src="img/duo/lift.jpg" width="1100" height="774" alt="A live lift on an open iPhone Duo: ticked sets on the left, the session and rest timer on the right." loading="lazy" decoding="async"></picture><figcaption>Lift</figcaption></figure>
       <figure class="duo-shot"><picture><source srcset="img/duo/workouts.webp" type="image/webp"><img src="img/duo/workouts.jpg" width="1100" height="774" alt="Workouts on an open iPhone Duo: saved workouts on the left, Generate on the right." loading="lazy" decoding="async"></picture><figcaption>Workouts</figcaption></figure>
     </div>
+    <p class="shots-note">Screens show version 1.1, coming soon to the App Store.</p>
   </section>
 
   <section class="block watch" aria-labelledby="watch-h">
